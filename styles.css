@@ -1,0 +1,242 @@
+/* Basic resets + variables */
+:root{
+--bg:#0b0b0b; /* dark background */
+--muted:#bfc6cc;
+--accent:#e50914; /* Netflix-like red */
+--max-width:1200px;
+--container-padding:24px;
+--radius:12px;
+font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+background:var(--bg);
+color:#fff;
+-webkit-font-smoothing:antialiased;
+height:100%;
+}
+
+/* Header */
+.site-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:16px var(--container-padding);
+max-width:var(--max-width);
+margin:0 auto;
+width:100%;
+z-index:40;
+position:relative;
+}
+
+.brand .logo{
+height:36px; /* replace with your logo height */
+}
+
+/* Desktop nav hidden on small screens */
+.nav-desktop{display:flex;gap:18px}
+.nav-desktop a{
+color:var(--muted);
+text-decoration:none;
+font-weight:500;
+}
+.actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.btn{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.12);
+    padding:8px 12px;
+    border-radius:6px;
+    color:#fff;
+    cursor:pointer;
+}
+
+.btn.primary{
+    background:var(--accent);
+    border:0;
+    padding:12px 18px;
+    font-weight:700px;
+}
+
+.btn.sign-in{
+    background:transparent;
+}
+
+.mobile-menu{
+    display:none;
+}
+
+/* Mobile nav (slide down) */
+.nav-mobile{
+display:none;
+flex-direction:column;
+gap:10px;
+padding:12px var(--container-padding);
+background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.8));
+}
+
+/* Hero section: full viewport height */
+.hero{
+min-height:78vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background-image: linear-gradient(90deg, rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('assets/hero.jpg');
+background-size:cover;
+background-position:center;
+padding:48px var(--container-padding);
+}
+
+.hero-overlay{
+    max-width:900px;
+    text-align:center
+}
+
+.title{
+    font-size:clamp(28px,6vw,56px);
+    font-weight:800;
+    margin-bottom:16px;
+}
+
+.subtitle{
+    font-size:clamp(14px,2.2vw,20px);
+    color:var(--muted);
+    margin-bottom:24px;
+}
+
+.cta-form{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.cta-form input[type='email']{
+    padding:12px 14px;
+    border-radius:6px;
+    border:0;
+    min-width:260px;
+}
+
+/* Features section using grid */
+.features{
+    max-width:var(--max-width);
+    margin:48px auto;
+    padding:0 var(--container-padding);
+    display:grid;
+    gap:40px;
+}
+
+.feature{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:20px;
+}
+
+.feature.reverse{
+    grid-template-columns:1fr 1fr;
+    direction:rtl;
+}
+
+.feature.reverse .feature-content{
+    direction:ltr;
+}
+
+.feature-media img{
+    width:50%;
+    height:auto;
+    border-radius:8px;
+
+}
+
+.feature-media video{
+    width:50%;
+    height:auto;
+    border-radius:8px;
+}
+
+.feature-content h2{
+    font-size:22px;
+    margin-bottom:8px;
+}
+
+.feature-content p{
+    color:var(--muted);
+}
+
+/* Footer */
+.site-footer{
+    border-top:1px solid rgba(255,255,255,0.04);
+    padding:40px var(--container-padding);
+    margin-top:48px;
+    background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.8));
+    align-content: center;
+    justify-content: center;
+    display: flex;
+}
+
+    .footer-cols{
+    display:flex;
+    gap:40px;
+    max-width:var(--max-width);
+    margin:0 auto 24px;
+    flex-wrap:wrap
+}
+.footer-cols h4{
+    margin-bottom:8px;
+}
+.footer-cols ul{
+    list-style:none;
+}
+.footer-cols a{
+    color:var(--muted);
+    text-decoration:none;
+}
+
+
+/* Small screens: responsive rules */
+@media (max-width:900px){
+.nav-desktop{
+    display:none
+}
+.mobile-menu{
+    display:inline-block;
+}
+.hero{
+    min-height:64vh;
+    padding:32px 18px;
+}
+.feature{
+    grid-template-columns:1fr;
+    text-align:center;
+}
+.feature.reverse{
+    direction:ltr;
+}
+.feature-media video{
+    width:80%;
+    margin:0 auto 16px;
+    height: 80%;
+
+}
+}
+
+@media (max-width:480px){
+.cta-form input[type='email']{
+        min-width:180px
+    }
+.actions .btn{
+    display:none;
+}
+}

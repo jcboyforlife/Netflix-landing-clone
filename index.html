@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <!-- Basic meta + responsive viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix — Home</title>
+
+    <!-- Link to external stylesheet -->
+<link rel="stylesheet" href="styles.css" />
+
+<!-- Google font (optional) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+<header class="site-header">
+<div class="brand">
+
+<!-- Replace with your logo in assets/logo.png -->
+<img src="logo.png" alt="StreamFlix logo" class="logo" />
+</div>
+
+<!-- Desktop nav links -->
+<nav class="nav-desktop">
+<a href="#">Home</a>
+<a href="#">TV Shows</a>
+<a href="#">Movies</a>
+<a href="#">Latest</a>
+<a href="#">My List</a>
+</nav>
+
+<!-- Action buttons / mobile menu toggle -->
+<div class="actions">
+<button class="btn sign-in">Sign In</button>
+<button class="mobile-menu" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+</div>
+</header>
+
+<!-- Mobile nav (hidden on desktop) -->
+<nav class="nav-mobile" id="mobileNav" aria-hidden="true">
+<a href="#">Home</a>
+<a href="#">TV Shows</a>
+<a href="#">Movies</a>
+<a href="#">Latest</a>
+<a href="#">My List</a>
+<button class="btn sign-in mobile-sign">Sign In</button>
+</nav>
+
+
+<!-- Hero section: large background image, headline, CTA -->
+<main>
+<section class="hero">
+<!-- Use a large poster/hero image in assets/hero.jpg (or a gradient background) -->
+<div class="hero-overlay">
+<h1 class="title">Watch anywhere. Cancel anytime.</h1>
+<p class="subtitle">Unlimited movies, TV shows, and more. Ready when you are.</p>
+
+
+<!-- Email capture / CTA (non-functional by default) -->
+<form class="cta-form" id="ctaForm">
+<!-- Email field for demonstration -->
+<input type="email" placeholder="Enter your email" aria-label="Email" required />
+<button class="btn primary" type="submit">Get Started</button>
+</form>
+</div>
+</section>
+
+<!-- Feature rows: simple cards demonstrating layout -->
+<section class="features">
+<div class="feature">
+<div class="feature-media">
+<img src="friends.jpg" alt="Watch on any device" />
+</div>
+<div class="feature-content">
+<h2>Watch on any device</h2>
+<p>Stream on your phone, tablet, laptop, and TV without missing a beat.</p>
+</div>
+</div>
+
+
+<div class="feature reverse">
+<div class="feature-media">
+<video src="CinemaMan.mp4" autoplay muted loop playsinline></video>
+</div>
+<div class="feature-content">
+<h2>Download and go</h2>
+<p>Save episodes and movies to watch offline.</p>
+</div>
+</div>
+
+
+<div class="feature">
+<div class="feature-media">
+<img src="kids.jpg" alt="Kids profiles" />
+</div>
+<div class="feature-content">
+<h2>Profiles for everyone</h2>
+<p>Create profiles for kids with parental controls.</p>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+<div class="footer-cols">
+<div>
+<h4>Questions?</h4>
+<p>Call me 1-800-000-0000</p>
+</div>
+<div>
+<h4>Company</h4>
+<ul>
+<li><a href="#">About</a></li>
+<li><a href="#">Jobs</a></li>
+<li><a href="#">Press</a></li>
+</ul>
+</div>
+<div>
+<h4>Browse</h4>
+<ul>
+<li><a href="#">Terms</a></li>
+<li><a href="#">Privacy</a></li>
+<li><a href="#">Help Center</a></li>
+</ul>
+</div>
+</div>
+
+
+<p class="copyright">&copy; <span id="year"></span> StreamFlix</p>
+</footer>
+</main>
+
+
+<!-- Link to the JavaScript file -->
+<script src="script.js"></script>
+
+</body>
+</html>
